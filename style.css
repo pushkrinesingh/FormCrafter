@@ -51,7 +51,7 @@ body {
   height: 100vh;
 }
 
-h2 {
+h3 {
  font-size: 15px;
  color: #6b7280;
  margin-bottom: 12px;
@@ -96,6 +96,7 @@ h2 {
 .container h2 {
   margin-bottom: 20px;
   font-size: 22px;
+  color: black;
 }
 
 .form-box {
