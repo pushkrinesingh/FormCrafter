@@ -32,7 +32,7 @@ body {
   border: 1px solid #d1d5db;
   background: #ffffff;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .formbtns .savebtn {
@@ -42,13 +42,13 @@ body {
 }
 
 .formbtns button:hover {
-  opacity: 0.9;
+  opacity: 0.8;
 }
 
 .wrapper {
   display: grid;
   grid-template-columns: 260px 1fr 280px;
-  height: calc(100vh - 60px);
+  height: 100vh;
 }
 
 h2 {
@@ -78,7 +78,6 @@ h2 {
   font-size: 13px;
   cursor: pointer;
   color: #2563eb;
-  transition: background 0.2s;
 }
 
 .sidebaar ul li:hover {
