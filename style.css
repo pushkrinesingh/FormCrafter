@@ -2,7 +2,6 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Segoe UI", Arial, sans-serif;
 }
 
 body {
@@ -63,37 +62,27 @@ h3 {
   overflow-y: auto;
 }
 
-.sidebaar ul {
-  list-style: none;
-}
-
-.sidebaar ul li {
+.sidebaar .compo {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 10px;
   margin-bottom: 8px;
   border: 1px solid #e5e7eb;
-  border-radius: 6px;
-  font-size: 13px;
+  border-radius: 10px;
+  font-size: 16px;
   cursor: pointer;
   color: #2563eb;
 }
 
-.sidebaar ul li:hover {
+.sidebaar .compo:hover {
   background: #f1f5ff;
 }
-
-.sidebaar ul li a {
-  text-decoration: none;
-  color: #111827;
-}
-
 .container {
   padding: 30px;
 }
 
-.container h2 {
+ h2 {
   margin-bottom: 20px;
   font-size: 22px;
   color: black;
@@ -104,6 +93,7 @@ h3 {
   border-radius: 10px;
   height: 400px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   border: 2px dashed #cbd5e1;
