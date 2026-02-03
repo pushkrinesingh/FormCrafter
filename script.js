@@ -1,6 +1,7 @@
 let formbox = document.querySelector(".form-box");
 let components = document.querySelector(".sidebaar");
 let properties = document.querySelector(".rightbaar");
+let newformbtn = document.querySelector(".newformbtn");
 
 let arr = [
   {
@@ -46,6 +47,14 @@ function showinput(item) {
   let data = document.createElement("div");
   data.classList.add("field");
 
+  let deletebtn = document.createElement("button");
+  deletebtn.classList.add("deletebtn");
+  deletebtn.innerText = "Delete";
+
+  deletebtn.addEventListener("click", () => {
+    data.remove();
+  });
+  data.append(deletebtn);
   if (item.type !== "button") {
     let label = document.createElement("label");
     label.innerText = item.label;
@@ -57,24 +66,47 @@ function showinput(item) {
     gender.innerHTML = `<label><input type="radio" name="Gender"> Male</label>
             <label> <input type="radio" name="Gender"> Female</label>
             <label> <input type="radio" name="Gender"> Others</label>`;
-            data.append(gender);
-            formbox.append(data)
-            return;
+    data.append(gender);
+    formbox.append(data);
+    return;
   }
+
   let input = document.createElement("input");
   input.type = item.type;
-
+  input.readOnly = true;
   if (item.type === "button") {
     input.value = "Submit";
   } else {
     input.placeholder = "Enter " + item.label;
   }
-
-  console.log(item);
-
-  properties.innerHTML = `<h2>PROPERTIES</h2>
-    <label class= "label">Label:<input placeholder = "Enter Label"></label>
-    <label class= "placeholder" >Placeholder:<input placeholder = "Enter placeholder"></label>`;
+  data.addEventListener("click", () => selectedinput(data));
   data.append(input);
   formbox.append(data);
 }
+
+function selectedinput(data) {
+  properties.innerHTML = `<h2>PROPERTIES</h2>
+    <label class= "label">Label:<input placeholder = "Enter Label"></label>
+    <label class= "placeholder" >Placeholder:<input placeholder = "Enter placeholder"></label>`;
+
+  let rightlabel = document.querySelector(".label input");
+  let placeholder = document.querySelector(".placeholder input");
+  let datalabel = data.querySelector("label");
+  let datainput = data.querySelector("input");
+
+  rightlabel.oninput = () => {
+    if (datalabel) {
+      datalabel.innerText = rightlabel.value;
+    }
+  };
+  placeholder.oninput = () => {
+    if (datainput) {
+      datainput.placeholder = placeholder.value;
+    }
+  };
+}
+
+newformbtn.addEventListener("click", () => {
+  formbox.innerHTML = "";
+  properties.innerHTML="";
+});

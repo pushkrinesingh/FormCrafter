@@ -2,6 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
 body {
@@ -41,20 +42,15 @@ body {
 }
 
 .formbtns button:hover {
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .wrapper {
   display: grid;
   grid-template-columns: 260px 1fr 280px;
-  height: 100vh;
+  height: 100vh
 }
 
-h3 {
- font-size: 15px;
- color: #6b7280;
- margin-bottom: 12px;
-}
 .sidebaar {
   background: #ffffff;
   border-right: 1px solid #e5e7eb;
@@ -62,15 +58,18 @@ h3 {
   overflow-y: auto;
 }
 
+.sidebaar h3 {
+  font-size: 15px;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
 .sidebaar .compo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding: 10px;
   margin-bottom: 8px;
   border: 1px solid #e5e7eb;
   border-radius: 10px;
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
   color: #2563eb;
 }
@@ -78,31 +77,121 @@ h3 {
 .sidebaar .compo:hover {
   background: #f1f5ff;
 }
-.container {
-  padding: 30px;
-}
 
- h2 {
+.container {
+  padding: 25px;
+}
+.container h2{
   margin-bottom: 20px;
-  font-size: 22px;
-  color: black;
+  color: #45668d;
 }
 
 .form-box {
   background: #ffffff;
   border-radius: 10px;
-  height: 400px;
+  min-height: 400px;
+  padding: 20px;
+  border: 2px dashed #cbd5e1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 2px dashed #cbd5e1;
-  color: #6b7280;
+  gap: 14px;
+}
+
+.field {
+  position: relative;
+  border: 2px solid #e5e7eb;
+  padding: 16px 12px 12px;
+  border-radius: 10px;
+  background: #f9fafb;
+  cursor: pointer;
+}
+
+.field:hover {
+  border-color: #2563eb;
+}
+
+.field label {
+  display: block;
   font-size: 14px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  background: #f3f4f6;
+}
+
+.field input:focus {
+  outline: none;
+}
+
+.deletebtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+padding: 5px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 5px; 
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.deletebtn:hover {
+  background: #dc2626;
+}
+
+.gender {
+  display: flex;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.gender label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .rightbaar {
   background: #ffffff;
   border-left: 1px solid #e5e7eb;
-  padding: 16px;
+  padding: 20px;
 }
+
+.rightbaar h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #111827;
+}
+
+.rightbaar label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 14px;
+}
+
+.rightbaar input {
+  margin-top: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  outline: none;
+}
+
+.rightbaar input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+
