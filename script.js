@@ -2,17 +2,13 @@ let formbox = document.querySelector(".form-box");
 let components = document.querySelector(".sidebaar");
 let properties = document.querySelector(".rightbaar");
 let newformbtn = document.querySelector(".newformbtn");
-
+let saveformbtn = document.querySelector(".savebtn");
 let arr = [
   {
-    label: "Name",
+    label: "Text Input",
     type: "text",
   },
 
-  {
-    label: "Email",
-    type: "email",
-  },
   {
     label: "DOB",
     type: "date",
@@ -21,14 +17,6 @@ let arr = [
   {
     label: "Gender",
     type: "radio",
-  },
-  {
-    label: "Age",
-    type: "number",
-  },
-  {
-    label: "Phone",
-    type: "tel",
   },
   {
     label: "Submit",
@@ -55,8 +43,8 @@ function showinput(item) {
     data.remove();
   });
   data.append(deletebtn);
+  let label = document.createElement("label");
   if (item.type !== "button") {
-    let label = document.createElement("label");
     label.innerText = item.label;
     data.append(label);
   }
@@ -82,6 +70,10 @@ function showinput(item) {
   data.addEventListener("click", () => selectedinput(data));
   data.append(input);
   formbox.append(data);
+
+  saveformbtn.addEventListener("click", () =>
+    SaveForm(label.innerText, input.placeholder),
+  );
 }
 
 function selectedinput(data) {
@@ -95,18 +87,28 @@ function selectedinput(data) {
   let datainput = data.querySelector("input");
 
   rightlabel.oninput = () => {
-    if (datalabel) {
-      datalabel.innerText = rightlabel.value;
-    }
+    datalabel.innerText = rightlabel.value;
   };
   placeholder.oninput = () => {
-    if (datainput) {
-      datainput.placeholder = placeholder.value;
-    }
+    datainput.placeholder = placeholder.value;
   };
 }
 
 newformbtn.addEventListener("click", () => {
   formbox.innerHTML = "";
-  properties.innerHTML="";
+  properties.innerHTML = "";
 });
+
+function SaveForm(label, placeholder) {
+  let savedform = JSON.parse(localStorage.getItem("Form")) || [];
+  let obj = {
+    id: Date.now(),
+    label: label,
+    placeholder: placeholder,
+  };
+  savedform.push(obj);
+  localStorage.setItem("Form", JSON.stringify(savedform));
+  alert("Form Record Saved Successfully");
+  formbox.innerHTML = "";
+  properties.innerHTML = "";
+}

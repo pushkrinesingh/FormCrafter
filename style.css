@@ -48,7 +48,7 @@ body {
 .wrapper {
   display: grid;
   grid-template-columns: 260px 1fr 280px;
-  height: 100vh
+  height: 100vh;
 }
 
 .sidebaar {
@@ -81,7 +81,7 @@ body {
 .container {
   padding: 25px;
 }
-.container h2{
+.container h2 {
   margin-bottom: 20px;
   color: #45668d;
 }
@@ -132,13 +132,13 @@ body {
 
 .deletebtn {
   position: absolute;
-  top: 10px;
+  top: -10px;
   right: 10px;
-padding: 5px;
+  padding: 5px;
   background: #ef4444;
   color: white;
   border: none;
-  border-radius: 5px; 
+  border-radius: 5px;
   font-size: 13px;
   cursor: pointer;
 }
@@ -193,5 +193,3 @@ padding: 5px;
   border-color: #2563eb;
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
 }
-
-
